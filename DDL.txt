@@ -1,0 +1,107 @@
+1.PATIENT TABLE
+ 
+CREATE TABLE Patient ( 
+    Patient_ID INT PRIMARY KEY, 
+    Name VARCHAR(50), 
+    Age INT, 
+    Gender CHAR(1), 
+    City VARCHAR(255), 
+    Postal_code INT, 
+    House_no INT 
+); 
+ 
+2. Patient contact information Table 
+
+CREATE TABLE Patient_contact_information ( 
+    Patient_ID INT REFERENCES Patient(Patient_ID), 
+    Contact_information VARCHAR(15) 
+); 
+ 
+3.Doctor Table
+ 
+CREATE TABLE Doctor ( 
+    Doctor_ID INT PRIMARY KEY, 
+    Name VARCHAR(50), 
+    Specialty VARCHAR(50), 
+    Contact_Information VARCHAR(15), 
+    Experience INT 
+); 
+ 
+ 4.Doctor_contact_information Table 
+ 
+CREATE TABLE Doctor_contact_information ( 
+    Doctor_ID INT REFERENCES Doctor(Doctor_ID), 
+    Contact_informatiin VARCHAR(15) -- Typo kept as per original diagram 
+); 
+ 
+5.Appointment Table 
+
+CREATE TABLE Appointment ( 
+    Doctor_ID INT REFERENCES Doctor(Doctor_ID), 
+    Patient_ID INT REFERENCES Patient(Patient_ID), 
+    Status VARCHAR(20), 
+    Date INT 
+); 
+ 
+6.Health data table 
+ 
+CREATE TABLE Health_Data ( 
+    Data_ID INT PRIMARY KEY, 
+    Patient_ID INT REFERENCES Patient(Patient_ID), 
+    Blood_Pressure VARCHAR(10), 
+    Heart_Rate INT, 
+    Sugar_Level DECIMAL(5,2), 
+    Other_Health_Metrics TEXT 
+); 
+ 
+7.Diet table 
+ 
+CREATE TABLE Diet ( 
+    Diet_ID INT PRIMARY KEY, 
+    Food_Items TEXT, 
+    Diet_Type VARCHAR(100), 
+    Nutrition_Details TEXT 
+); 
+ 
+8.Food Table 
+CREATE TABLE Food_Items ( 
+    Diet_ID INT REFERENCES Diet(Diet_ID), 
+    Food_Items TEXT 
+); 
+ 
+9.Health Record Table 
+CREATE TABLE Health_Records ( 
+    RECORD_ID INT PRIMARY KEY, 
+    Patient_ID INT REFERENCES Patient(Patient_ID), 
+    Doctor_ID INT REFERENCES Doctor(Doctor_ID), 
+    Previous_Diagnosis TEXT, 
+    Treatment_Received TEXT, 
+    Allergies TEXT, 
+    DietID INT REFERENCES Diet(Diet_ID) 
+); 
+ 
+ 
+ 
+10.Medicine Table 
+
+CREATE TABLE Medicine ( 
+Medicine_ID INT PRIMARY KEY, 
+Detail_ID INT, 
+Name VARCHAR(100), 
+Dosage VARCHAR(50), 
+Expiry_Date DATE 
+); 
+
+11.Side effects Table 
+
+CREATE TABLE Side_Effects ( 
+Medicine_ID INT REFERENCES Medicine(Medicine_ID), 
+Side_Effects TEXT 
+); 
+
+12.Prescribes Table: 
+
+CREATE TABLE Prescribes ( 
+Medicine_ID INT REFERENCES Medicine(Medicine_ID), 
+RECORD_ID INT REFERENCES Health_Records(RECORD_ID) 
+);
